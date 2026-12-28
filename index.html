@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti-Crisis Club — Манифест / Manifest</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.55; background: #0f1115; color: #e8ecf1; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .lang button { background: #1c212b; color: #e8ecf1; border: 1px solid #333b4d; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    .lang button.active { background: #2e7d32; border-color: #2e7d32; }
+    .card { border: 1px solid #283040; border-radius: 10px; padding: 18px 20px; margin: 16px 0; background: #161a22; }
+    .btn { display: inline-block; margin-top: 10px; padding: 10px 16px; background: #2e7d32; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+    .muted { color: #9aa5b4; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1 id="title">Манифест первого потока</h1>
+    <div class="lang">
+      <button id="btn-ru" class="active" onclick="setLang('ru')">🇷🇺 RU</button>
+      <button id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+  <p id="lead" class="muted">Единая линейка продуктов и общая реферальная логика через Telegram-бота.</p>
+
+  <div class="card">
+    <h2 id="p1-t">1. Пособие (база)</h2>
+    <p id="p1-d">Главное руководство и сценарии работы с ИИ-инструментами — вход в линейку и реферальную программу.</p>
+    <a class="btn" id="p1-b" href="https://t.me/ВАШ_БОТ?start=p1_ref">Открыть в боте</a>
+  </div>
+
+  <div class="card">
+    <h2 id="p2-t">2. Связка двух Tesla T4 (16 ГБ)</h2>
+    <p id="p2-d">Дополнение для тех же участников: разбор запуска тяжёлых моделей на паре GPU с сохранением рефералки.</p>
+    <a class="btn" id="p2-b" href="https://t.me/ВАШ_БОТ?start=p2_ref">Подключить связку</a>
+  </div>
+
+  <div class="card">
+    <h2 id="p3-t">3. Сборка GitHub + Cloudflare + Google-почта</h2>
+    <p id="p3-d">Готовый контур сборки, штамповки и доставки материалов, на котором собран сам продукт.</p>
+    <a class="btn" id="p3-b" href="https://t.me/ВАШ_БОТ?start=p3_ref">Запросить сборку</a>
+  </div>
+
+  <div class="card">
+    <h2 id="ref-t">Единая рефералка и контакты</h2>
+    <p id="ref-d">Реферальная привязка работает через бота для всех трёх ступеней. Почта для связи: support@example.com</p>
+  </div>
+
+  <script>
+    const texts = {
+      ru: {
+        title: "Манифест первого потока",
+        lead: "Единая линейка продуктов и общая реферальная логика через Telegram-бота.",
+        p1t: "1. Пособие (база)",
+        p1d: "Главное руководство и сценарии работы с ИИ-инструментами — вход в линейку и реферальную программу.",
+        p1b: "Открыть в боте",
+        p2t: "2. Связка двух Tesla T4 (16 ГБ)",
+        p2d: "Дополнение для тех же участников: разбор запуска тяжёлых моделей на паре GPU с сохранением рефералки.",
+        p2b: "Подключить связку",
+        p3t: "3. Сборка GitHub + Cloudflare + Google-почта",
+        p3d: "Готовый контур сборки, штамповки и доставки материалов, на котором собран сам продукт.",
+        p3b: "Запросить сборку",
+        reft: "Единая рефералка и контакты",
+        refd: "Реферальная привязка работает через бота для всех трёх ступеней. Почта для связи: support@example.com"
+      },
+      en: {
+        title: "Wave 1 Manifest",
+        lead: "One product ladder and a shared referral flow powered by the Telegram bot.",
+        p1t: "1. Core Manual",
+        p1d: "The base guide and AI workflows — entry point to the product ladder and referral program.",
+        p1b: "Open in Bot",
+        p2t: "2. Dual Tesla T4 (16 GB) Setup",
+        p2d: "Add-on for existing buyers: running heavier models on paired GPUs under the same referral flow.",
+        p2b: "Get GPU Setup",
+        p3t: "3. GitHub + Cloudflare + Gmail Stack",
+        p3d: "The build, stamping, and delivery pipeline behind the manual itself.",
+        p3b: "Request Stack",
+        reft: "Shared Referrals & Contact",
+        refd: "Referral tracking stays unified across all three tiers via the bot. Email: support@example.com"
+      }
+    };
+    function setLang(lang) {
+      const t = texts[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      for (const [k, v] of Object.entries(t)) {
+        const el = document.getElementById(k.replace(/([123ref])([tdb])$/, "$1-$2"));
+        if (el) el.textContent = v;
+      }
+    }
+  </script>
+</body>
+</html>
